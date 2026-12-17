@@ -5,4 +5,4 @@ I've been using Bash for a while, and Zsh. But I kept thinking...I should make o
 
 Calling it **forge.sh**, based from my username. 
 
-Initial Program uses **Python** only. Real publicly available will be *written* in a more **garbage-free and fast language**, coming soon.
+Initial Program uses **Python** only for simulation. I will write the entire program in a more **garbage-free and fast language**, coming soon.
