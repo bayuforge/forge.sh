@@ -1,6 +1,6 @@
 def shell_input():
 	data:str
-	data = input("Bayu@new_shell> ")
+	data = input("bayu@new_shell> ")
 	preprocessing(data)
 
 
