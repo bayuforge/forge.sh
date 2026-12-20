@@ -3,5 +3,5 @@ Bugs: <br>
     OPS header command: <br>
     condition: <br>
         
-    when users inputs: ops 1+1+1 -> outputs None -> needs to break "1+1+1" into "1", "+", "1", "+", "1"
+    when users inputs: ops 1+1+1 -> outputs None -> needs to break "1+1+1" into "1", "+", "1", "+", "1" parts
     
