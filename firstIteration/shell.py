@@ -22,10 +22,10 @@ def preprocessing(ins:str):
 
 def shell_output(ins:list):
 	if ins[0] == "print":
-		print(ins)
-		print(ins[1:])
+		#print(ins) (only for debugging)
+		print(" ".join(ins[1:]))
 	else:
-		print(f"ins: {ins}")
+		#print(f"ins: {ins}") (only for debugging)
 		print("garbage!")
 
 
