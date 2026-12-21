@@ -1,5 +1,5 @@
 class HeaderOperator:
-	def ops(numbers:list, operations:list):
+	def math(numbers:list, operations:list):
 		temp:float = 0
 		
 		match operations[0]:
@@ -10,35 +10,37 @@ class HeaderOperator:
 			case ":":
 				try:
 					temp = numbers[0] - numbers[1]
-					isDefinedOperations = "defined"
+					isDefinedOperations = True
 				except:
-					isAddOperations = "undefined"
-					return isAddOperations
+					isDefinedOperations = False
+					return isDefinedOperations
 			case "*":
 				temp = numbers[0] * numbers[1]
 			case _:
 				print("operation unknown.") 
-		for n in range(2, len(numbers) - 2):
-			counter = n
-			match operations[n + 1]:
+		# the loop func only runs if len(numbers) > 2
+		for n in range(1, len(numbers) - 1):
+			match operations[n]:
 				case "+":
-					temp = temp + numbers[n]
+					temp = temp + numbers[n + 1]
 				case "-":
-					temp = temp - numbers[n]
+					temp = temp - numbers[n + 1]
 				case "/":
 					try:
-						temp = numbers[0] / numbers[1]
-						isDefinedOperations = "defined"
+						temp = temp / numbers[n + 1]
+				
 					except ZeroDivisionError:
-						isAddOperations = "undefined"
-						return isAddOperations
+						print(f"undefined at pos {n}: {temp}  {operations[n]}  {numbers[n+1]}")
+						isDefinedOperations = False
+						return isDefinedOperations
 				case "*":
-					temp = temp * numbers[n]
+					temp = temp * numbers[n + 1]
 				case _:
-					print("operation halted, unknown operation.")
+					print("")
+		print(f"temp: {temp}")
 		return temp
 
-		
+
 class DataPreprocessing:
 	def numeric(data, isAMathOperations):
 		numbers:list  = []
@@ -51,18 +53,28 @@ class DataPreprocessing:
 				operations.append(i)
 		if isAMathOperations:
 			print(f"raw numeric preprocessing: {numbers} and {operations}")
-			HeaderOperator.ops(numbers, operations)
+			computed_result:float = HeaderOperator.math(numbers, operations)
+			return computed_result
 		else:
 			return numbers # uses for splitting numbers in a text only
-		
+	def sortBlock(unsortedBlock:str):
+		sortedBlock:list = []
+		for c in unsortedBlock:
+			sortedBlock.append(c)
+		return sortedBlock
 
-def function_finder(cleanString):
+def header_finder(cleanString):
 	match cleanString[0]:
 		case "print":
 			print(" ".join(cleanString[1:]))
-		case "ops":
-			results = DataPreprocessing.numeric(cleanString[1:], True)
-			print(results)
+		case "math":
+			if cleanString[1] == "--no-space":
+				unsortedNumericalBlock:list = DataPreprocessing.sortBlock(cleanString[2])
+				results:float = DataPreprocessing.numeric(unsortedNumericalBlock, True)
+				print(results)
+			else:
+				results:float = DataPreprocessing.numeric(cleanString[1:], True)
+				print(results)
 		case "name":
 			name = cleanString[1:]
 			shell_input()
@@ -90,7 +102,7 @@ def preprocessing(ins:str):
 			continue
 	cleanString.append(ins[counterHistory:counter])
 	print(f"clnstring: {cleanString}")
-	function_finder(cleanString)
+	header_finder(cleanString)
 
 
 shell_input()
